@@ -1,0 +1,8 @@
+GameProject {
+ ID "IRLaserBeams_WCS"
+ GUID "93A4105CECE69FA6"
+ TITLE "Frickin Laser Beams - WCS compat"
+ Dependencies {
+  "7C3E91A45D2B8F06" "629B2BA37EFFD577"
+ }
+}

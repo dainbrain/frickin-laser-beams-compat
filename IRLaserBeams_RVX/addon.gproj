@@ -1,0 +1,8 @@
+GameProject {
+ ID "IRLaserBeams_RVX"
+ GUID "F7FA2F46A93FFC25"
+ TITLE "Frickin Laser Beams - RVX compat"
+ Dependencies {
+  "7C3E91A45D2B8F06" "6A7570170DCE8187"
+ }
+}

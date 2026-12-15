@@ -7,5 +7,7 @@
 !/IRLaserBeams_SOFLAM/
 !/IRLaserBeams_AC130/
 !/IRLaserBeams_GRS/
+!/IRLaserBeams_RVX/
+!/IRLaserBeams_WCS/
 resourceDatabase.rdb
 *.meta.bak
