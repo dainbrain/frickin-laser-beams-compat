@@ -4,9 +4,9 @@
 // to the spot plus a sparkle. A helicopter sight that has designated a target (AH-64D, AH-6M:
 // WCS turret tracking) shows an IR pointer from the sight to that point, for buddy sparkle.
 // WCS already syncs all of that to every client; this only reads it.
-// Sensors: a WCS vehicle sensor view or weapon sight in a night-vision mode shows IR beams; in a
-// thermal mode, none; in a plain day mode the player's own NODs decide. Lowered WCS thermal
-// goggles show none.
+// Sensors: a WCS vehicle sensor view (gun camera) shows IR beams in its day and night modes, as a real TV
+// camera picks up these lasers too; a weapon sight in its night mode only, in day mode the player's own
+// NODs decide. Thermal modes and lowered WCS thermal goggles show none.
 //
 // Client-side visual only.
 
@@ -30,7 +30,7 @@ class IRB_WCS_Lasers : IRB_LaserSource
 		{
 			vector point;
 			if (sight && sight.GetTrackingPoint(point) && point != vector.Zero)
-				IRB_LaserBeams.AddLaser(sight.GetOwner().GetOrigin(), point);
+				IRB_LaserBeams.AddLaser(sight.IRB_EmitterPos(), point);
 		}
 	}
 }
@@ -54,6 +54,33 @@ modded class WCS_Armament_TurretStabilizationComponent
 		super.OnPostInit(owner);
 		if (!System.IsConsoleApp())
 			s_aIRB_All.Insert(this);
+	}
+
+	//! The sight's lens. The turret's own origin is the helicopter's: on the ground below it.
+	vector IRB_EmitterPos()
+	{
+		IEntity owner = GetOwner();
+		vector mat[4];
+
+		// AH-64D: its sights component rides on the chin gun; the nose sight (TADS) is this bone, which other WCS turrets lack
+		Animation anim = owner.GetAnimation();
+		if (anim)
+		{
+			TNodeId nose = anim.GetBoneIndex("v_gun_02");
+			if (nose >= 0 && anim.GetBoneMatrix(nose, mat))
+			{
+				vector world[4];
+				owner.GetWorldTransform(world);
+				return mat[3].Multiply4(world);
+			}
+		}
+
+		// AH-6M pod and the rest
+		TurretComponent turret = TurretComponent.Cast(owner.FindComponent(TurretComponent));
+		if (turret && turret.GetSights() && turret.GetSights().GetSightsTransform(mat))
+			return mat[3];
+
+		return owner.GetOrigin();
 	}
 }
 
@@ -98,15 +125,16 @@ class IRB_WCS_Viewer : IRB_Viewer
 	{
 		// an optic in use hides the goggles (WCS_Armament_GogglesYield), so it decides first
 		WCS_Armament_VisionMode mode = WCS_Armament_VisionView.IRB_ActiveMode();
-		if (!mode)
+		bool camera = mode != null;
+		if (!camera)
 			mode = WCS_Armament_VisionSightsComponent.IRB_ActiveMode();
 		if (mode)
 		{
 			if (mode.GetEffectType() == PostProcessEffectType.ThermalImaging)
 				return IRB_EView.NO_IR;
-			if (mode.IsImageIntensifier())
+			if (camera || mode.IsImageIntensifier())
 				return IRB_EView.SEES_IR;
-			return IRB_EView.NONE; // day mode
+			return IRB_EView.NONE; // day mode of a glass sight
 		}
 
 		if (WCS_Armament_NightVisionGogglesComponent.IRB_IsLocalThermal())

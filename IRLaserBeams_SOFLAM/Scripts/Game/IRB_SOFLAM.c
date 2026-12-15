@@ -13,6 +13,7 @@
 class IRB_SOFLAM_Emitter
 {
 	protected static ref IRB_SOFLAM_Emitter s_Instance;
+	float m_fScale; // of the laser just found (see IRB_LaserBeams.AddLaser); FindOn() sets it for high-power lasers
 
 	static IRB_SOFLAM_Emitter Get()
 	{
@@ -24,6 +25,7 @@ class IRB_SOFLAM_Emitter
 	//! false: the device isn't streamed in on this client (far away), so only the spot can be drawn
 	bool Find(RplId creatorId, out vector pos)
 	{
+		m_fScale = 1;
 		if (!creatorId.IsValid())
 			return false;
 
@@ -71,7 +73,7 @@ class IRB_SOFLAM_Lasers : IRB_LaserSource
 
 			vector emitter;
 			if (emitters.Find(target.GetCreatorId(), emitter))
-				IRB_LaserBeams.AddLaser(emitter, spot);
+				IRB_LaserBeams.AddLaser(emitter, spot, emitters.m_fScale);
 			else
 				IRB_LaserBeams.AddSpot(spot);
 		}
