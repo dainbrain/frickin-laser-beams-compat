@@ -1,0 +1,11 @@
+# One repo for the Frickin Laser Beams compat mods.
+# This is the Workbench addons folder, so everything else in it is ignored
+# (the core mod next door has its own repo).
+/*
+!/.gitignore
+!/README.md
+!/IRLaserBeams_SOFLAM/
+!/IRLaserBeams_AC130/
+!/IRLaserBeams_GRS/
+resourceDatabase.rdb
+*.meta.bak

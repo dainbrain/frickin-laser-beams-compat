@@ -1,0 +1,8 @@
+GameProject {
+ ID "IRLaserBeams_GRS"
+ GUID "5B91E4D07A3C6F28"
+ TITLE "Frickin Laser Beams - GRS NVGs compat"
+ Dependencies {
+  "7C3E91A45D2B8F06" "6A2A460F6FE4B59A"
+ }
+}

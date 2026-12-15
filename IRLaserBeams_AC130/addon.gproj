@@ -1,0 +1,8 @@
+GameProject {
+ ID "IRLaserBeams_AC130"
+ GUID "6D28B5FEF309BE95"
+ TITLE "Frickin Laser Beams - AC-130 compat"
+ Dependencies {
+  "327A59B657B445B9" "6984B8B6387C446C"
+ }
+}
