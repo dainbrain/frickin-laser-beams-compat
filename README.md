@@ -4,11 +4,11 @@ Small Arma Reforger mods that connect [Frickin Laser Beams](https://github.com/d
 
 | Folder | Workshop name | Needs | Adds |
 |---|---|---|---|
-| `IRLaserBeams_SOFLAM` | Frickin Laser Beams - SOFLAM compat | Frickin Laser Beams, SOFLAM Integration Core | An IR beam and target sparkle for every SOFLAM designation. NV mode of GTG devices sees IR beams, thermal doesn't; NV on the tablet's small screen shows them on that screen only. |
-| `IRLaserBeams_AC130` | Frickin Laser Beams - AC-130 compat | SOFLAM compat, AC-130U Spooky | The gunship laser leaves from its real aperture. Console TV mode sees IR beams, WHOT/BHOT don't. |
-| `IRLaserBeams_GRS` | Frickin Laser Beams - GRS NVGs compat | Frickin Laser Beams, GRS NVGS | GRS goggles count as night vision, so beams and RHS IR dots show through them. |
-| `IRLaserBeams_RVX` | Frickin Laser Beams - RVX compat | Frickin Laser Beams, RVX Rework by Awenzj | An IR beam and target sparkle for every RVX laser spot (A-10, AAWS pods, RVX handheld designators). A targeting pod in TV mode shows IR beams on its MFD picture only; WHOT/BHOT don't. Beams start at the aircraft's origin: the pod lens is only known on the crew's client. |
-| `IRLaserBeams_WCS` | Frickin Laser Beams - WCS compat | Frickin Laser Beams, WCS_Armaments | An IR beam and target sparkle for WCS handheld laser designators, and an IR pointer from AH-64D / AH-6M sights to their designated target for buddy sparkle. WCS sensor views and sights: night-vision modes see IR beams, thermal doesn't, day mode follows your NODs. WCS thermal goggles don't. |
+| `IRLaserBeams_SOFLAM` | Frickin Laser Beams - SOFLAM | Frickin Laser Beams, SOFLAM Integration Core | An IR beam and target sparkle for every SOFLAM designation. NV mode of GTG devices sees IR beams, thermal doesn't; NV on the tablet's small screen shows them on that screen only. |
+| `IRLaserBeams_AC130` | Frickin Laser Beams - AC-130 | SOFLAM compat, AC-130U Spooky | The gunship laser leaves from its real aperture. Console TV mode sees IR beams, WHOT/BHOT don't. |
+| `IRLaserBeams_GRS` | Frickin Laser Beams - GRS NVGs | Frickin Laser Beams, GRS NVGS | GRS goggles count as night vision, so beams and RHS IR dots show through them. |
+| `IRLaserBeams_RVX` | Frickin Laser Beams - RVX | Frickin Laser Beams, RVX Rework by Awenzj | An IR beam and target sparkle for every RVX laser spot (A-10, AAWS pods, RVX handheld designators). A targeting pod in TV mode shows IR beams on its MFD picture only; WHOT/BHOT don't. Beams start at the aircraft's origin: the pod lens is only known on the crew's client. |
+| `IRLaserBeams_WCS` | Frickin Laser Beams - WCS | Frickin Laser Beams, WCS_Armaments | An IR beam and target sparkle for WCS handheld laser designators, and an IR pointer from AH-64D / AH-6M sights to their designated target for buddy sparkle. WCS sensor views and sights: night-vision modes see IR beams, thermal doesn't, day mode follows your NODs. WCS thermal goggles don't. |
 
 Each folder is one Workbench addon. All three are client-side visuals only: they read laser state the other mod already syncs, so they add no network traffic. Put them on the server's mod list so every client loads them.
 

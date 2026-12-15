@@ -1,4 +1,4 @@
-// Frickin Laser Beams - SOFLAM compat (SOFLAM Integration Core + GTG Thermal Framework).
+// Frickin Laser Beams - SOFLAM (SOFLAM Integration Core + GTG Thermal Framework).
 //
 // Lasers: every designation in SOFLAM's shared laser list (SOFLAM, and vehicles that register there
 // such as the AC-130) gets a Frickin Laser Beams IR beam from the device to the spot plus a sparkle.

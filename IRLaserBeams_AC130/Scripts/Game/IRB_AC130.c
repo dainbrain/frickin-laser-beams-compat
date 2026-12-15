@@ -1,4 +1,4 @@
-// Frickin Laser Beams - AC-130 compat (AC-130U Spooky). Needs the SOFLAM compat, which draws the
+// Frickin Laser Beams - AC-130 (AC-130U Spooky). Needs the SOFLAM compat, which draws the
 // gunship's laser from SOFLAM's shared laser list.
 //
 // Lasers: the beam leaves from the gunship's real laser aperture instead of the airframe centre.

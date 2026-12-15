@@ -1,7 +1,7 @@
 GameProject {
  ID "IRLaserBeams_SOFLAM"
  GUID "327A59B657B445B9"
- TITLE "Frickin Laser Beams - SOFLAM compat"
+ TITLE "Frickin Laser Beams - SOFLAM"
  Dependencies {
   "7C3E91A45D2B8F06" "6A48B52029EA0F9A"
  }

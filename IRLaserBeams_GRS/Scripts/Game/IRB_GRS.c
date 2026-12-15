@@ -1,4 +1,4 @@
-// Frickin Laser Beams - GRS NVGs compat.
+// Frickin Laser Beams - GRS NVGs.
 //
 // GRS goggles aren't base-game NIGHT_VISION gadgets, so the core can't see them being switched on.
 // This counts them as night vision, with the same rule GRS uses for its own IR devices: goggles on,

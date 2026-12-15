@@ -1,4 +1,4 @@
-// Frickin Laser Beams - WCS compat (WCS_Armaments; WCS helicopters and weapons).
+// Frickin Laser Beams - WCS (WCS_Armaments; WCS helicopters and weapons).
 //
 // Lasers: every WCS handheld laser designator that is designating gets an IR beam from the device
 // to the spot plus a sparkle. A helicopter sight that has designated a target (AH-64D, AH-6M:

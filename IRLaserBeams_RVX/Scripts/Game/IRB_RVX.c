@@ -1,4 +1,4 @@
-// Frickin Laser Beams - RVX compat (RVX Rework by Awenzj; A-10 Thunderbolt II, AAWS pods).
+// Frickin Laser Beams - RVX (RVX Rework by Awenzj; A-10 Thunderbolt II, AAWS pods).
 //
 // Lasers: every spot in RVX's laser list (aircraft pods, handheld designators) gets an IR beam
 // from the emitter to the spot plus a sparkle. RVX already sends the list to every client; this
