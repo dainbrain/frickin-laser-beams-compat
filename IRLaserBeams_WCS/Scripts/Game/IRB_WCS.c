@@ -1,7 +1,9 @@
 // Frickin Laser Beams - WCS compat (WCS_Armaments; WCS helicopters and weapons).
 //
 // Lasers: every WCS handheld laser designator that is designating gets an IR beam from the device
-// to the spot plus a sparkle. WCS already syncs that state to every client; this only reads it.
+// to the spot plus a sparkle. A helicopter sight that has designated a target (AH-64D, AH-6M:
+// WCS turret tracking) shows an IR pointer from the sight to that point, for buddy sparkle.
+// WCS already syncs all of that to every client; this only reads it.
 // Sensors: a WCS vehicle sensor view or weapon sight in a night-vision mode shows IR beams; in a
 // thermal mode, none; in a plain day mode the player's own NODs decide. Lowered WCS thermal
 // goggles show none.
@@ -21,6 +23,37 @@ class IRB_WCS_Lasers : IRB_LaserSource
 			if (spot != vector.Zero)
 				IRB_LaserBeams.AddLaser(designator.GetOwner().GetOrigin(), spot);
 		}
+
+		// ponytail: the pointer is on while the sight tracks a designation; a separate on/off switch
+		// would need new synced state
+		foreach (WCS_Armament_TurretStabilizationComponent sight : WCS_Armament_TurretStabilizationComponent.IRB_All())
+		{
+			vector point;
+			if (sight && sight.GetTrackingPoint(point) && point != vector.Zero)
+				IRB_LaserBeams.AddLaser(sight.GetOwner().GetOrigin(), point);
+		}
+	}
+}
+
+modded class WCS_Armament_TurretStabilizationComponent
+{
+	protected static ref array<WCS_Armament_TurretStabilizationComponent> s_aIRB_All = {}; // entries null themselves on delete
+
+	static array<WCS_Armament_TurretStabilizationComponent> IRB_All()
+	{
+		for (int i = s_aIRB_All.Count() - 1; i >= 0; i--)
+		{
+			if (!s_aIRB_All[i])
+				s_aIRB_All.Remove(i);
+		}
+		return s_aIRB_All;
+	}
+
+	override protected void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+		if (!System.IsConsoleApp())
+			s_aIRB_All.Insert(this);
 	}
 }
 
