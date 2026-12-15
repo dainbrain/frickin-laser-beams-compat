@@ -4,7 +4,8 @@
 // such as the AC-130) gets a Frickin Laser Beams IR beam from the device to the spot plus a sparkle.
 // The list is already synced to every client by SOFLAM; this only reads it. SOFLAM's own spotlight
 // stays: it lights the target, this adds the beam you can follow back to the device.
-// Sensors: looking through a GTG device in NV mode shows IR beams; in thermal, none.
+// Sensors: looking through a GTG device in NV mode shows IR beams; in thermal, none. NV on the
+// tablet's small screen shows IR beams on that screen only.
 //
 // Client-side visual only.
 
@@ -78,47 +79,93 @@ class IRB_SOFLAM_Lasers : IRB_LaserSource
 	}
 }
 
-//! GTG devices (SOFLAM sight, tablet fullscreen): NV mode sees IR, thermal doesn't
+//! GTG devices (SOFLAM sight, tablet): NV mode sees IR, thermal doesn't
 class IRB_SOFLAM_Viewer : IRB_Viewer
 {
+	protected int m_iScreenCam = -1;
+
 	override IRB_EView GetView()
 	{
+		m_iScreenCam = -1;
 		if (GTG_SOFLAM_VisionModeComponent.IRB_IsThermalOnScreen())
 			return IRB_EView.NO_IR;
-		if (GTG_SOFLAM_NVState.IsTemporaryNVState())
+		if (GTG_SOFLAM_NVState.IsTemporaryNVState()) // GTG's own flag: sight, or tablet fullscreen
 			return IRB_EView.SEES_IR;
+
+		m_iScreenCam = GTG_SOFLAM_VisionModeComponent.IRB_TabletNVCamera();
+		if (m_iScreenCam >= 0)
+			return IRB_EView.SCREEN_IR;
 		return IRB_EView.NONE;
+	}
+
+	override int GetCameraIndex()
+	{
+		return m_iScreenCam;
 	}
 }
 
 modded class GTG_SOFLAM_VisionModeComponent
 {
-	protected static ref array<GTG_SOFLAM_VisionModeComponent> s_aIRB_Thermal = {}; // devices in thermal; entries null themselves on delete
+	protected static ref array<GTG_SOFLAM_VisionModeComponent> s_aIRB_InMode = {}; // devices in NV or thermal; entries null themselves on delete
 
-	//! A GTG thermal view fills this client's screen: the player's own view, or the tablet in
-	//! fullscreen (like GTG's own NV flag). Asked each time, as fullscreen can change while thermal runs.
+	//! Fills the player's view: their own sight, or the tablet in fullscreen (like GTG's own NV flag)
+	protected bool IRB_FillsView()
+	{
+		return m_iTargetCam < 0 || m_bFeedFullscreen;
+	}
+
+	//! Device still in vision mode 'mode'; drops devices that left NV and thermal
+	protected static bool IRB_IsIn(int i, GTG_SOFLAM_EVisionMode mode)
+	{
+		GTG_SOFLAM_VisionModeComponent device = s_aIRB_InMode[i];
+		if (!device || device.m_eVisionMode == GTG_SOFLAM_EVisionMode.NORMAL)
+		{
+			s_aIRB_InMode.Remove(i);
+			return false;
+		}
+		return device.m_eVisionMode == mode;
+	}
+
+	//! A GTG thermal view fills this client's screen. Asked each time, as fullscreen can change while it runs.
 	static bool IRB_IsThermalOnScreen()
 	{
-		for (int i = s_aIRB_Thermal.Count() - 1; i >= 0; i--)
+		for (int i = s_aIRB_InMode.Count() - 1; i >= 0; i--)
 		{
-			GTG_SOFLAM_VisionModeComponent device = s_aIRB_Thermal[i];
-			if (!device || device.m_eVisionMode != GTG_SOFLAM_EVisionMode.THERMAL)
-			{
-				s_aIRB_Thermal.Remove(i);
-				continue;
-			}
-
-			if (device.m_iTargetCam < 0 || device.m_bFeedFullscreen)
+			if (IRB_IsIn(i, GTG_SOFLAM_EVisionMode.THERMAL) && s_aIRB_InMode[i].IRB_FillsView())
 				return true;
 		}
 		return false;
 	}
 
+	//! Camera of a tablet showing NV on its small screen, or -1
+	static int IRB_TabletNVCamera()
+	{
+		for (int i = s_aIRB_InMode.Count() - 1; i >= 0; i--)
+		{
+			if (IRB_IsIn(i, GTG_SOFLAM_EVisionMode.NIGHT_VISION) && !s_aIRB_InMode[i].IRB_FillsView())
+				return s_aIRB_InMode[i].m_iTargetCam;
+		}
+		return -1;
+	}
+
+	protected void IRB_Track()
+	{
+		if (!s_aIRB_InMode.Contains(this))
+			s_aIRB_InMode.Insert(this);
+	}
+
 	override protected void SetThermal(bool state)
 	{
 		super.SetThermal(state);
-		if (state && !s_aIRB_Thermal.Contains(this))
-			s_aIRB_Thermal.Insert(this);
+		if (state)
+			IRB_Track();
+	}
+
+	override protected void SetNightVision(bool state)
+	{
+		super.SetNightVision(state);
+		if (state)
+			IRB_Track();
 	}
 }
 
